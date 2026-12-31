@@ -1,0 +1,13 @@
+---
+- name: Converge
+  hosts: all
+  tasks:
+    - name: "Disable setting"
+      ansible.builtin.lineinfile:
+        path: "/etc/default/chrony"
+        regexp: '^DAEMON_OPTS='
+        line: 'DAEMON_OPTS="-F 1 -x"'
+        create: true
+    - name: "Include rbrightling.system.chrony"
+      ansible.builtin.include_role:
+        name: "chrony"

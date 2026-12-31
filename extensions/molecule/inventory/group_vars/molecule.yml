@@ -8,3 +8,4 @@ molecule_image_name: localhost/molecule-systemd
 molecule_image_tag: "{{ molecule_base_image | regex_replace('[^A-Za-z0-9_.-]', '-') }}"
 container_capabilities:
   - NET_ADMIN
+  - SYS_TIME
